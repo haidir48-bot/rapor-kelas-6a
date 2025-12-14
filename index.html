@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hasil Rapor Online Kelas VI-A</title>
+<style>
+    body {font-family: Arial, Helvetica, sans-serif; background:#f5f7fa; margin:0; padding:0;}
+    .header {
+        background: linear-gradient(135deg, #800000, #0b3c5d);
+        color: #fff; padding: 20px; text-align: center;
+    }
+    .header h1 {margin: 0; font-size: 26px;}
+    .header h2 {margin: 5px 0 0; font-size: 18px; font-weight: normal;}
+    .container {max-width: 1000px; margin: 30px auto; background:#fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);}    
+    .info {margin-bottom:20px;}
+    .info p {margin:4px 0;}
+    .search-box {text-align:center; margin-bottom:20px;}
+    .search-box input {
+        padding:10px; width:250px; border-radius:5px; border:1px solid #ccc;
+    }
+    .search-box button {
+        padding:10px 20px; border:none; border-radius:5px;
+        background:#800000; color:#fff; cursor:pointer;
+    }
+    .search-box button:hover {background:#5c0000;}
+    table {width:100%; border-collapse: collapse; margin-top:20px;}
+    table th, table td {border:1px solid #ddd; padding:8px; text-align:center; font-size:14px;}
+    table th {background:#0b3c5d; color:#fff;}
+    .footer {margin-top:30px; text-align:right;}
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>PENGUMUMAN HASIL RAPOR ONLINE</h1>
+    <h2>Kelas VI-A SDN 101742 Hamparan Perak</h2>
+</div>
+
+<div class="container">
+    <div class="info">
+        <p><strong>Tahun Pelajaran:</strong> 2024/2025</p>
+        <p><strong>Wali Kelas:</strong> ASMI FAHMI, S.E.</p>
+        <p>Silakan masukkan <strong>NIS</strong> siswa untuk melihat hasil rapor.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="nisInput" placeholder="Masukkan NIS">
+        <button onclick="cariData()">Tampilkan</button>
+    </div>
+
+    <div id="hasil"></div>
+
+    <div class="footer">
+        <p>Mengetahui,<br><strong>Wali Kelas VI-A</strong></p>
+        <br><br>
+        <p><strong>ASMI FAHMI, S.E.</strong></p>
+    </div>
+</div>
+
+<script>
+const dataSiswa = [
+{nis:'3673',nama:'AISYAH NUR ZAHFIRA',agama:94,pancasila:88,indo:89,mtk:86,ipas:87,seni:86,pjok:87,ing:84,mulok:87,jumlah:788,rata:87.6,rank:5},
+{nis:'3674',nama:'ASYIFA ALYA BERUTU',agama:83,pancasila:82,indo:81,mtk:78,ipas:81,seni:82,pjok:85,ing:79,mulok:87,jumlah:738,rata:82.0,rank:23},
+{nis:'3681',nama:'BALQIS AIZA UMAIRA',agama:83,pancasila:84,indo:84,mtk:80,ipas:83,seni:84,pjok:88,ing:80,mulok:88,jumlah:754,rata:83.8,rank:15},
+{nis:'3685',nama:'FAHMI ALWI',agama:87,pancasila:84,indo:83,mtk:81,ipas:83,seni:85,pjok:88,ing:80,mulok:88,jumlah:759,rata:84.3,rank:12},
+{nis:'3686',nama:'FATHIN AQILAH',agama:92,pancasila:87,indo:88,mtk:87,ipas:86,seni:88,pjok:88,ing:84,mulok:89,jumlah:789,rata:87.7,rank:4},
+{nis:'3731',nama:'NURLELA MU\'ARIF',agama:95,pancasila:93,indo:91,mtk:88,ipas:89,seni:89,pjok:88,ing:84,mulok:92,jumlah:809,rata:89.9,rank:1},
+{nis:'3739',nama:'RAIHAN SIDDIQ PRATAMA',agama:90,pancasila:91,indo:91,mtk:88,ipas:89,seni:88,pjok:89,ing:88,mulok:89,jumlah:803,rata:89.2,rank:2},
+{nis:'3728',nama:'NADA FAJRIA ANGGRAINI',agama:93,pancasila:91,indo:91,mtk:87,ipas:89,seni:89,pjok:88,ing:84,mulok:89,jumlah:801,rata:89.0,rank:3}
+];
+
+function cariData(){
+    const nis = document.getElementById('nisInput').value;
+    const siswa = dataSiswa.find(s => s.nis === nis);
+    let html = '';
+    if(siswa){
+        html = `<table>
+        <tr><th>NIS</th><td>${siswa.nis}</td></tr>
+        <tr><th>Nama</th><td>${siswa.nama}</td></tr>
+        <tr><th>Pend. Agama & Budi Pekerti</th><td>${siswa.agama}</td></tr>
+        <tr><th>Pend. Pancasila</th><td>${siswa.pancasila}</td></tr>
+        <tr><th>Bahasa Indonesia</th><td>${siswa.indo}</td></tr>
+        <tr><th>Matematika</th><td>${siswa.mtk}</td></tr>
+        <tr><th>IPAS</th><td>${siswa.ipas}</td></tr>
+        <tr><th>Seni Rupa</th><td>${siswa.seni}</td></tr>
+        <tr><th>PJOK</th><td>${siswa.pjok}</td></tr>
+        <tr><th>Bahasa Inggris</th><td>${siswa.ing}</td></tr>
+        <tr><th>Mulok</th><td>${siswa.mulok}</td></tr>
+        <tr><th>Jumlah Nilai</th><td>${siswa.jumlah}</td></tr>
+        <tr><th>Rata-Rata</th><td>${siswa.rata}</td></tr>
+        <tr><th>Ranking</th><td>${siswa.rank}</td></tr>
+        </table>`;
+    } else {
+        html = '<p style="color:red; text-align:center;">Data tidak ditemukan. Periksa kembali NIS.</p>';
+    }
+    document.getElementById('hasil').innerHTML = html;
+}
+</script>
+</body>
+</html>
